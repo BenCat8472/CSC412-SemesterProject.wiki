@@ -5,19 +5,21 @@ This is my semester project for Crypotgraphy (CSC412).
 # Table of Contents
 
 ## [Compiling](Compilation)
-### Linux
-### Windows
+* [Linux](Compilation#compiling-on-linux)
+* [Windows](Compilation#compiling-on-windows)
 
 ## [Part One](PartOne)
-### Affine Cipher
-### Vigenère Cipher
-### Frequency calculation
-### Affine Cipher attack
-### Vigenère Cipher attack
-### ADFGX cipher
+Part one includes the following modules:
+* Affine Cipher
+* Vigenère Cipher
+* Frequency calculation
+* Affine Cipher attack
+* Vigenère Cipher attack
+* ADFGX cipher
 
 ## [Part Two](PartTwo)
-### Simplified DES-type Algorithm
-### Differential Cryptanalysis for Three rounds
-### Full 64-DES
+Part two includes the following modules:
+* Simplified DES-type Algorithm
+* Differential Cryptanalysis for Three rounds
+* Full 64-DES
 
