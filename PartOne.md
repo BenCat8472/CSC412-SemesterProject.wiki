@@ -24,7 +24,7 @@ can be solved for `a` and `b`, yielding both the encryption and decryption algor
 In order to attack a cryptographic system, frequencey calculation can be used to probabalistically infer the encryption method. Assuming standard letter frequency of the language used, the frequency of letters in the cipher text can be calculated and used to guess at the substitutions used for encryption.
 
 # ADFGX cipher
-The core of the ADFGX cipher (or a similar one such as the ADFGVX cipher) is a table which maps pairs of the letters `ADFGX` to each letter in the alphabet used, as well as a keyword.\
+The core of the ADFGX cipher (or a similar one such as the ADFGVX cipher) is a table which maps each letters of the alphabet to a pair of letters, as well as a keyword.\
 The original ADFGX cipher used the following table (note, `i` and `j` are merged):
 |  	| A 	| D 	| F 	| G 	| X |
 | -	| -	| -	| -	| -	| - |
@@ -36,7 +36,9 @@ The original ADFGX cipher used the following table (note, `i` and `j` are merged
 
 To encrypt, first map each letter to its corresponding row-column pair, e.g., `a` -> `AF`, `b` -> `AA`, `c` -> `GF`, etc.
 The result is concatenated and written out in rows of the same length as the keyword.\
-The columns are then sorted by the alphabetical ordering of the keyword and then written out as blocks of the ciphertext.\
+The columns are then sorted by the alphabetical ordering of the keyword.
+Finally, the columns are written out as blocks of the ciphertext.
+
 For example, take the plaintext `helloworld` with keyword `swordfish`:
 1. Step one, map the alphabet to the ADFGX pairs:\
 `helloworld` -> `DD XF AG AG DF XG DF XD AG DA`
