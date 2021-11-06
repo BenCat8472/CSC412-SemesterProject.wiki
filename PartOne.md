@@ -18,7 +18,29 @@ can be solved for `a` and `b`, yielding both the encryption and decryption algor
 
 # Vigenère Cipher
 ## Description
+The Vigenère cipher is effectively a series of affine ciphers used in a repeating sequence. The cipher uses a key and a square table of the alphabet to map key/plaintext pairs to the ciphertext.
+
+Algorithm:\
+The key is repeated and paired with the plaintext.\
+For example, let the key be `key` and the plaintext be `plaintext`, then they are paired to form:\
+```
+keykeykey
+plaintext
+```
+The key/plaintext pairs are then used to index into the row and column of the Vigenère table:
+|   | A | B | C | D | E |...|
+|---|---|---|---|---|---|---|
+|**A**| A | B | C | D |...|
+|**B**| B | C | D |...|
+|**C**| C | D |...|
+|**D**| D |...|
+|**E**|...|
+|...|
+
+e.g., `kp` -> `z`, `el` -> `p`, etc.
+
 ## Attack
+The Vigenère cipher is susceptible to attack by frequency analysis. The frequency of periodic incidents can be used to guess at the key size. Once the key size is known, the cipher can be broken down as a series of affine ciphers which can each be broken in turn.
 
 # Frequency calculation
 In order to attack a cryptographic system, frequencey calculation can be used to probabalistically infer the encryption method. Assuming standard letter frequency of the language used, the frequency of letters in the cipher text can be calculated and used to guess at the substitutions used for encryption.
@@ -28,11 +50,11 @@ The core of the ADFGX cipher (or a similar one such as the ADFGVX cipher) is a t
 The original ADFGX cipher used the following table (note, `i` and `j` are merged):
 |  	| A 	| D 	| F 	| G 	| X |
 | -	| -	| -	| -	| -	| - |
-| A 	| b 	| t 	| a 	| l 	| p |
-| D 	| d 	| h 	| o 	| z 	| k |
-| F 	| q 	| f 	| v 	| s 	| n |
-| G 	| g 	| i/j 	| c 	| u 	| x |
-| X 	| m 	| r 	| e 	| w 	| y |
+| **A** | b 	| t 	| a 	| l 	| p |
+| **D** | d 	| h 	| o 	| z 	| k |
+| **F**	| q 	| f 	| v 	| s 	| n |
+| **G**	| g 	| i/j 	| c 	| u 	| x |
+| **X**	| m 	| r 	| e 	| w 	| y |
 
 To encrypt, first map each letter to its corresponding row-column pair, e.g., `a` -> `AF`, `b` -> `AA`, `c` -> `GF`, etc.
 The result is concatenated and written out in rows of the same length as the keyword.\
