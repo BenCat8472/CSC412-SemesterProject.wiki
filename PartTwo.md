@@ -26,8 +26,8 @@ k4 = 0b01100101
 Note: the first key used is `K1`.
 
 The function `f`:\
-First, `f` expands (described below) `r` to an eight bit segment `e`, then it takes `r XOR k` and splits it into two four bit segments. Each segment is sent to an Sbox (described below) which returns a three bit segment. The segments are rejoined and the six bit result is returned.\
-`f(r, k) |-> Sbox1[r_l4 XOR k_l4] Sbox2[r_r4 XOR k_r4]`
+First, `f` expands (described below) `R` to an eight bit segment and XORs it with the key, `expand(R) XOR K; it then splits the result into two four bit segments. Each segment is sent to an Sbox (described below) which returns a three bit segment. The segments are rejoined and the six bit result is returned.
+* <img src="https://latex.codecogs.com/gif.latex?\bg_white&space;f(R,K)\mapsto&space;Sbox1(R^L_4\oplus&space;K^L_4)Sbox2(R^R_4\oplus&space;K^R_4)" title="f(R,K)\mapsto Sbox1(R^L_4\oplus K^L_4)Sbox2(R^R_4\oplus K^R_4)" />
 
 Expand function:\
 For `expand(r)`, the leading and ending two bits of `r` are unchanged, but two bits are injected by mapping the third bit (from the left) to the fourth and sixth bits and mapping the fourth bit to the third and fifth bits.
@@ -36,9 +36,7 @@ Sboxes:\
 The sboxes are `2x16` arrays each row of which contains every permutation of three bits in a scrambled order.
 Four bits are used to index an sbox; the leading bit is used as the row index, and the remaining three bits are used as the column index.\
 Using matrix notation:
-```
-Sbox1[0b1010] -> sbox_{2,3}
-```
+* <img src="https://latex.codecogs.com/gif.latex?\bg_white&space;Sbox1(0b1010)\equiv&space;Sbox1[1][2]\mapsto&space;Sbox1_{2,3}" title="Sbox1(0b1010)\equiv Sbox1[1][2]\mapsto Sbox1_{2,3}" />
 
 # Differential Cryptanalysis for Three rounds
 
