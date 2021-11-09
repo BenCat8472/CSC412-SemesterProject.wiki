@@ -22,7 +22,7 @@ The Vigenère cipher is effectively a series of affine ciphers used in a repeati
 
 Algorithm:\
 The key is repeated and paired with the plaintext.\
-For example, let the key be `key` and the plaintext be `plaintext`, then they are paired to form:\
+For example, let the key be `key` and the plaintext be `plaintext`, then they are paired to form:
 ```
 keykeykey
 plaintext
