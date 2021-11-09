@@ -34,7 +34,7 @@ For `expand(r)`, the leading and ending two bits of `r` are unchanged, but two b
 
 Sboxes:\
 The sboxes are `2x16` arrays each row of which contains every permutation of three bits in a scrambled order.
-Four bits are used to index an sbox; the leading bit is used as the row index, and the remaining three bits are used as the column index.\
+Four bits are used to index an sbox; the leading bit is used as the row index, and the remaining three bits are used as the column index (0 indexed).\
 Using matrix notation:
 * <img src="https://latex.codecogs.com/gif.latex?\bg_white&space;Sbox1(0b1010)\equiv&space;Sbox1[1][2]\mapsto&space;Sbox1_{2,3}" title="Sbox1(0b1010)\equiv Sbox1[1][2]\mapsto Sbox1_{2,3}" />
 
@@ -60,7 +60,7 @@ Bitstring64 DES(Bitstring64 msg, Bitstring64 key):
 
     Bitstring64 keys[16] = generate_keys(key)
 
-    for i = 0 to 15:
+    for i = 1 to 16:
         (L, R) = (R, L⊕f(R, keys[i]))
 
     return permute(concatenate(R, L), final_permutation_table)
@@ -71,7 +71,7 @@ The `f` function is as follows:
 Bitstring32 f(Bitstring32 R, Bitstring48 k):
     Bitstring48 x = k⊕permute(R, expand_permutation_table, 32, 48)
     Bitstring48 y;
-    for i = 0 to 7:
+    for i = 1 to 8:
         Bitstring6 b = x[i:i+6]
         y[i:i+6] = Sbox[i](b)
 
@@ -89,7 +89,7 @@ Bitstring64[16] generate_keys(Bitstring64 key) {
     Bitstring64[16] keys;
     int[16] shifts = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1]
 
-    for i = 0 to 15:
+    for i = 1 to 16:
         left_rotate(C, shifts[i])
         left_rotate(D, shifts[i])
         keys[i] = permute(concatenate(C, D), key_permutation_table, 56, 48)
