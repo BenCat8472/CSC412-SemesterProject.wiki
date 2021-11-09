@@ -4,7 +4,7 @@ The simplified DES-type algorithm (Trappe) is a simplified version of the DES al
 DES(m, key) = e
 ```
 Algorithm:\
-The message is split into two six bit segments `L0 R0`.\
+The message is split into two six bit segments <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;L_0R_0" title="L_0R_0" /><sup>[1](#footnote1)</sup>.\
 A Feistel cipher of `n` rounds (e.g., 16), is used with the following transformation:
 
 * <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;L_i=R_{i-1}" title="L_i=R_{i-1}" />
@@ -27,7 +27,7 @@ Note: the first key used is `K1`.
 
 The function `f`:\
 First, `f` expands (described below) `R` to an eight bit segment and XORs it with the key, `expand(R) XOR K; it then splits the result into two four bit segments. Each segment is sent to an Sbox (described below) which returns a three bit segment. The segments are rejoined and the six bit result is returned.
-* <img src="https://latex.codecogs.com/gif.latex?\bg_white&space;f(R,K)\mapsto&space;Sbox1(R^L_4\oplus&space;K^L_4)Sbox2(R^R_4\oplus&space;K^R_4)" title="f(R,K)\mapsto Sbox1(R^L_4\oplus K^L_4)Sbox2(R^R_4\oplus K^R_4)" />
+* <img src="https://latex.codecogs.com/gif.latex?\bg_white&space;f(R,K)\mapsto&space;Sbox1(R^L_4\oplus&space;K^L_4)Sbox2(R^R_4\oplus&space;K^R_4)" title="f(R,K)\mapsto Sbox1(R^L_4\oplus K^L_4)Sbox2(R^R_4\oplus K^R_4)" /><sup>[2](#footnote2)</sup>
 
 Expand function:\
 For `expand(r)`, the leading and ending two bits of `r` are unchanged, but two bits are injected by mapping the third bit (from the left) to the fourth and sixth bits and mapping the fourth bit to the third and fifth bits.
@@ -42,6 +42,10 @@ Using matrix notation:
 
 # Full 64-DES
 
+# Footnotes
+<a name="footnote1">1</a>: The notation <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;AB" title="AB" /> is used here which means the concatenation of the bitstrings `A` and `B` such that <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;A:=a_0a_1...a_n;\hspace{1em}&space;B:=b_0b_1...b_m;\hspace{1em}&space;AB=a_0a_1...a_nb_0b_1...b_m" title="A:=a_0a_1...a_n;\hspace{1em} B:=b_0b_1...b_m;\hspace{1em} AB=a_0a_1...a_nb_0b_1...b_m" />.
 
-***
+<a name="footnote2">2</a>: The notation <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;X^L_4" title="X^L_4" /> means the left four bits of `X` and vice versa for <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;X^R_4" title="X^R_4" />.
+
+# Citations
 Trappe, Wade, and Lawrence C. Washington. _Introduction to Cryptography with Coding Theory_. (3rd Edition). Pearson Education (US), 2020.
