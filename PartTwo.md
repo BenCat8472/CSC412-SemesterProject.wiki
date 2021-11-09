@@ -41,6 +41,7 @@ Using matrix notation:
 # Differential Cryptanalysis for Three rounds
 
 # Full 64-DES
+The full 64-DES differs from the simplified DES in a few significant ways. DES uses 64 bit blocks for the text and a 64 bit key (although eight of them are parity bits), as well as several permutations to compicate the algorithm. Otherwise, the algorithm mirrors the siplified version but with larger but segments.
 
 # Footnotes
 <a name="footnote1">1</a>: The notation <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;AB" title="AB" /> is used here which means the concatenation of the bitstrings `A` and `B` such that <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;A:=a_0a_1...a_n;\hspace{1em}&space;B:=b_0b_1...b_m;\hspace{1em}&space;AB=a_0a_1...a_nb_0b_1...b_m" title="A:=a_0a_1...a_n;\hspace{1em} B:=b_0b_1...b_m;\hspace{1em} AB=a_0a_1...a_nb_0b_1...b_m" />.
