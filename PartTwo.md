@@ -26,7 +26,7 @@ k4 = 0b01100101
 Note: the first key used is `K1`.
 
 The function `f`:\
-First, `f` expands (described below) `R` to an eight bit segment and XORs it with the key, `expand(R) XOR K; it then splits the result into two four bit segments. Each segment is sent to an Sbox (described below) which returns a three bit segment. The segments are rejoined and the six bit result is returned.
+First, `f` expands (described below) `R` to an eight bit segment and XORs it with the key, `expand(R)⊕K`; it then splits the result into two four bit segments. Each segment is sent to an Sbox (described below) which returns a three bit segment. The segments are rejoined and the six bit result is returned.
 * <img src="https://latex.codecogs.com/gif.latex?\bg_white&space;f(R,K)\mapsto&space;Sbox1(R^L_4\oplus&space;K^L_4)Sbox2(R^R_4\oplus&space;K^R_4)" title="f(R,K)\mapsto Sbox1(R^L_4\oplus K^L_4)Sbox2(R^R_4\oplus K^R_4)" /><sup>[2](#footnote2)</sup>
 
 Expand function:\
@@ -48,23 +48,47 @@ An important subroutine of the algorithm is its bitwise permutation. `permute` t
 permute(0b01, {2, 1}, 2, 2) -> 0b10
 ```
 Note: the permutation table is 1-indexed starting at the leftmost bit of the input.
-The input and output bitstrings do not need to be the same size, and their lengths are given by the third and fourth arguments respectively (this is used for the `expand` function, for example).\
+The input and output bitstrings do not need to be the same size, and their lengths are given by the third and fourth arguments respectively (for example, instead of an `expand` function, the full DES uses asymmetric permutation lengths).\
 Pseudocode for the core of DES is as follows:
 ```
 Bitstring64 DES(Bitstring64 msg, Bitstring64 key):
     msg = permute(msg, initial_permutation_table)
 
-    Bitstring32 R =  left32(msg)
-    Bitstring32 L = right32(msg)
+    Bitstring32 R = right32(msg)
+    Bitstring32 L =  left32(msg)
 
     Bitstring64 keys[16] = generate_keys(key)
 
     for i = 0 to 15:
-        Bitstring32 Ln = R
-        R = L XOR f(R, keys[i])
-        L = Ln;
+        (L, R) = (R, L⊕f(R, keys[i]))
 
     return permute(concatenate(R, L), final_permutation_table)
+```
+
+The `f` function is as follows:
+```
+Bitstring32 f(Bitstring32 R, Bitstring48 k):
+    Bitstring48 x = k⊕permute(R, expand_permutation_table, 32, 48)
+    return permute(x, f_permutation_table, 48, 32)
+```
+
+The round keys `K1`-`K16` are generated as follows:
+```
+Bitstring64[16] generate_keys(Bitstring64 key) {
+    Bitstring56 key0 = permute(key, drop_parity_bits_permutation_table, 64, 56)
+
+    Bitstring 28 C =  left28(key0)
+    Bitstring 28 D = right28(key0)
+
+    Bitstring64[16] keys;
+    int[16] shifts = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1]
+
+    for i = 0 to 15:
+        left_rotate(C, shifts[i])
+        left_rotate(D, shifts[i])
+        keys[i] = permute(concatenate(C, D), key_permutation_table, 56, 48)
+
+    return keys
 ```
 
 # Footnotes
