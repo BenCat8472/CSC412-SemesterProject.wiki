@@ -5,11 +5,11 @@ DES(m, key) = e
 ```
 Algorithm:\
 The message is split into two six bit segments `L0 R0`.\
-A Feistel cipher of `n` rounds (e.g., 16), is used with the following transformation:\
-```
-Li = R(i-1)
-Ri = L(i-1) XOR f(R(i-1), Ki)
-```
+A Feistel cipher of `n` rounds (e.g., 16), is used with the following transformation:
+
+* <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;L_i=R_{i-1}" title="L_i=R_{i-1}" />
+* <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;R_i=L_{i-1}\oplus&space;f(R_{i-1},K_i)" title="R_i=L_{i-1}\oplus f(R_{i-1},K_i)" />
+
 Where `f` and `Ki` are defined below.\
 The six bit segments are then rejoined to form the ciphertext `Ln Rn`.
 
