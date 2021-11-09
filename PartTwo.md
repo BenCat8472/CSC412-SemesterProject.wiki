@@ -4,7 +4,7 @@ The simplified DES-type algorithm (Trappe) is a simplified version of the DES al
 DES(m, key) = e
 ```
 Algorithm:\
-The message is split into two six bit segments <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;L_0R_0" title="L_0R_0" /><sup>[1](#footnote1)</sup>.\
+The message is split into two six bit segments <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;L_0R_0" title="L_0R_0" /> <sup>[1](#footnote1)</sup>.\
 A Feistel cipher of `n` rounds (e.g., 16), is used with the following transformation:
 
 * <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;L_i=R_{i-1}" title="L_i=R_{i-1}" />
@@ -27,7 +27,7 @@ Note: the first key used is `K1`.
 
 The function `f`:\
 First, `f` expands (described below) `R` to an eight bit segment and XORs it with the key, `expand(R)⊕K`; it then splits the result into two four bit segments. Each segment is sent to an Sbox (described below) which returns a three bit segment. The segments are rejoined and the six bit result is returned.
-* <img src="https://latex.codecogs.com/gif.latex?\bg_white&space;f(R,K)\mapsto&space;Sbox1(R^L_4\oplus&space;K^L_4)Sbox2(R^R_4\oplus&space;K^R_4)" title="f(R,K)\mapsto Sbox1(R^L_4\oplus K^L_4)Sbox2(R^R_4\oplus K^R_4)" /><sup>[2](#footnote2)</sup>
+* <img src="https://latex.codecogs.com/gif.latex?\bg_white&space;f(R,K)\mapsto&space;Sbox1(R^L_4\oplus&space;K^L_4)Sbox2(R^R_4\oplus&space;K^R_4)" title="f(R,K)\mapsto Sbox1(R^L_4\oplus K^L_4)Sbox2(R^R_4\oplus K^R_4)" /> <sup>[2](#footnote2)</sup>
 
 Expand function:\
 For `expand(r)`, the leading and ending two bits of `r` are unchanged, but two bits are injected by mapping the third bit (from the left) to the fourth and sixth bits and mapping the fourth bit to the third and fifth bits.
@@ -45,7 +45,8 @@ The full 64-DES differs from the simplified DES in a few significant ways. DES u
 
 An important subroutine of the algorithm is its bitwise permutation. `permute` takes its first argument as a bitstring (uintX_t) and maps them to an output bitstring according to a permutation table, e.g.:
 ```
-permute(0b01, {2, 1}, 2, 2) -> 0b10
+permute(0b01, {2, 1}, 2, 2)               -> 0b10
+permute(0b0110, {2, 1, 3, 4, 2, 1}, 4, 6) -> 0b101010
 ```
 Note: the permutation table is 1-indexed starting at the leftmost bit of the input.
 The input and output bitstrings do not need to be the same size, and their lengths are given by the third and fourth arguments respectively (for example, instead of an `expand` function, the full DES uses asymmetric permutation lengths).\
@@ -69,7 +70,12 @@ The `f` function is as follows:
 ```
 Bitstring32 f(Bitstring32 R, Bitstring48 k):
     Bitstring48 x = k⊕permute(R, expand_permutation_table, 32, 48)
-    return permute(x, f_permutation_table, 48, 32)
+    Bitstring48 y;
+    for i = 0 to 7:
+        Bitstring6 b = x[i:i+6]
+        y[i:i+6] = Sbox[i](b)
+
+    return permute(y, f_permutation_table, 48, 32)
 ```
 
 The round keys `K1`-`K16` are generated as follows:
