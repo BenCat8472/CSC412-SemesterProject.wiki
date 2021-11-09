@@ -41,7 +41,31 @@ Using matrix notation:
 # Differential Cryptanalysis for Three rounds
 
 # Full 64-DES
-The full 64-DES differs from the simplified DES in a few significant ways. DES uses 64 bit blocks for the text and a 64 bit key (although eight of them are parity bits), as well as several permutations to compicate the algorithm. Otherwise, the algorithm mirrors the siplified version but with larger but segments.
+The full 64-DES differs from the simplified DES in a few significant ways. DES uses 64 bit blocks for the text and a 64 bit key (although eight of them are parity bits), as well as several permutations to complicate the algorithm. Otherwise, the algorithm mirrors the simplified version but with larger bit segments.
+
+An important subroutine of the algorithm is its bitwise permutation. `permute` takes its first argument as a bitstring (uintX_t) and maps them to an output bitstring according to a permutation table, e.g.:
+```
+permute(0b01, {2, 1}, 2, 2) -> 0b10
+```
+Note: the permutation table is 1-indexed starting at the leftmost bit of the input.
+The input and output bitstrings do not need to be the same size, and their lengths are given by the third and fourth arguments respectively (this is used for the `expand` function, for example).\
+Pseudocode for the core of DES is as follows:
+```
+Bitstring64 DES(Bitstring64 msg, Bitstring64 key):
+    msg = permute(msg, initial_permutation_table)
+
+    Bitstring32 R =  left32(msg)
+    Bitstring32 L = right32(msg)
+
+    Bitstring64 keys[16] = generate_keys(key)
+
+    for i = 0 to 15:
+        Bitstring32 Ln = R
+        R = L XOR f(R, keys[i])
+        L = Ln;
+
+    return permute(concatenate(R, L), final_permutation_table)
+```
 
 # Footnotes
 <a name="footnote1">1</a>: The notation <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;AB" title="AB" /> is used here which means the concatenation of the bitstrings `A` and `B` such that <img src="https://latex.codecogs.com/gif.latex?\inline&space;\bg_white&space;A:=a_0a_1...a_n;\hspace{1em}&space;B:=b_0b_1...b_m;\hspace{1em}&space;AB=a_0a_1...a_nb_0b_1...b_m" title="A:=a_0a_1...a_n;\hspace{1em} B:=b_0b_1...b_m;\hspace{1em} AB=a_0a_1...a_nb_0b_1...b_m" />.
