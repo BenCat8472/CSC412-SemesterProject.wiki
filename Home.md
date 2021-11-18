@@ -13,8 +13,8 @@ Part one includes the following modules:
 * [Affine Cipher](PartOne#affine-cipher)
 * [Vigenère Cipher](PartOne#vigenère-cipher)
 * [Frequency calculation](PartOne#frequency-calculation)
-* [Affine Cipher attack](PartOne#affine-cipher)
-* [Vigenère Cipher attack](PartOne#vigenère-cipher)
+* [Affine Cipher attack](PartOne#attack)
+* [Vigenère Cipher attack](PartOne#attack-1)
 * [ADFGX cipher](PartOne#adfgx-cipher)
 
 ## [Part Two](PartTwo)
