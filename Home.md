@@ -10,7 +10,7 @@ This is my semester project for Crypotgraphy (CSC412).
 
 ## [Part One](PartOne)
 Part one includes the following modules:
-* Affine Cipher
+* [Affine Cipher](PartOne#affine-cipher)
 * Vigenère Cipher
 * Frequency calculation
 * Affine Cipher attack
