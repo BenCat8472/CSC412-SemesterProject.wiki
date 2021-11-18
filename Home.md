@@ -11,15 +11,15 @@ This is my semester project for Crypotgraphy (CSC412).
 ## [Part One](PartOne)
 Part one includes the following modules:
 * [Affine Cipher](PartOne#affine-cipher)
-* Vigenère Cipher
-* Frequency calculation
-* Affine Cipher attack
-* Vigenère Cipher attack
-* ADFGX cipher
+* [Vigenère Cipher](PartOne#vigenère-cipher)
+* [Frequency calculation](PartOne#frequency-calculation)
+* [Affine Cipher attack](PartOne#affine-cipher)
+* [Vigenère Cipher attack](PartOne#vigenère-cipher)
+* [ADFGX cipher](PartOne#adfgx-cipher)
 
 ## [Part Two](PartTwo)
 Part two includes the following modules:
-* Simplified DES-type Algorithm
-* Differential Cryptanalysis for Three rounds
-* Full 64-DES
+* [Simplified DES-type Algorithm](PartTwo#simplified-des-type-algorithm)
+* [Differential Cryptanalysis for Three rounds](PartTwo#differential-cryptanalysis-for-three-rounds)
+* [Full 64-DES](PartTwo#full-64-des)
 
