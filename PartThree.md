@@ -1,4 +1,26 @@
 # Primality Testing
+While there are many methods for primality testing, here we discuss the deterministic Miller-Rabin test.
+
+## Pseudo Code
+```
+function Miller-Rabin(integer n)
+    if n <= 1 or n is even
+        return false
+
+    for each prime a such that a <= min(n - 2, floor(2 * log(n)^2))
+        x = a^d mod n
+
+        if x != 1
+            for j in [0, r - 1)
+                x = x^2 mod n
+                if x == n - 1
+                    break
+
+            if x != n - 1
+                return false
+
+    return true
+```
 
 # Random Prime Generation
 
