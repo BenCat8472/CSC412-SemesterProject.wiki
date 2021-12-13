@@ -1,7 +1,7 @@
 # Primality Testing
 While there are many methods for primality testing, here we discuss the deterministic Miller-Rabin test.
 
-## Pseudo Code
+## Pseudo-code
 ```
 function Miller-Rabin(integer n)
     if n <= 1 or n is even
@@ -34,11 +34,26 @@ must be a root of `1`.
 
 The algorithm starts with <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;a^d" title="\bg_white \inline a^d" /> and works upwards by successive squaring, searching for a non-root element which becomes a root, i.e., a value which is not a square root of `1 (mod n)` but which squares to `1 (mod n)`. If such a values is found, `n` cannot be prime.
 
-This does not prove `n` is prime. Multiple values for the base `a` may be tried randomly for a probabilistic approach, however, the deterministic variant assumes the generalized Riemann hypothesis which limit the possible generating elements to those less than <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;2\cdot(\ln&space;n)^2" title="\bg_white \inline 2\cdot(\ln n)^2" />.
+This does not prove `n` is prime, since a different value for `a` might find a root that was missed. Multiple values for the base `a` may be tried randomly for a probabilistic approach; however, the deterministic variant assumes the generalized Riemann hypothesis which limits the possible generating elements to those less than <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;2\cdot(\ln&space;n)^2" title="\bg_white \inline 2\cdot(\ln n)^2" />.
 
 In practice, most composites are found very quickly (`a = 2` is sufficient for most numbers), so the exhaustive algorithm is only run when `n` is prime.
 
 # Random Prime Generation
+We seek to generate a random prime of `b` to `b + 1` bits.\
+We do so by random selection according to the following pseudo-code:
+```
+function random_prime(integer b)
+    b0 = 2^b
+
+    do
+        p = b0 - 1 + rand() % b0
+    while p is not prime
+
+    return p
+```
+where `rand()` generates a random bitstring which may be at least `b + 1` digits long.
+
+While this method is relatively inefficient, it avoids many pitfalls other algorithms might encounter in terms of predictability. Assuming that `rand()` is suitable secure, there is no information which my hint at the value of `p` from `b` other than the basic assertion that <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;2^b-1\le&space;p\le2^{b&plus;1}-1" title="\bg_white \inline 2^b-1\le p\le2^{b+1}-1" />, e.g., `p` is not necessarily the first, nor last, nor median, etc. prime within the range, nor is the algorithm biased towards primes which occur after large gaps (as a seeded linear scan would be).
 
 # Factoring
 
