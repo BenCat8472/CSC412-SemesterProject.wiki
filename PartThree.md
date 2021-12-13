@@ -27,7 +27,7 @@ so arbitrary values for the keys and `n` will not work.
 
 RSA relies on Euler's Theorem to find values for the keys `e` and `d`. Euler's Theorem states that:
 * <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;a^{\phi(n)}&space;=&space;1&space;\pmod{n}" title="\bg_white \inline a^{\phi(n)} = 1 \pmod{n}" />
-where `a` and `n` are relatively prime and `ϕ` is Euler's totient function.
+where `a` and `n` are relatively prime and `ϕ` is [Euler's totient function](https://en.wikipedia.org/wiki/Euler%27s_totient_function).
 The totient function, `ϕ(n)`, gives the number of integers up `n` that are relatively prime to `n`.\
 The fundamental requirement of RSA can then be stated as follows:
 * <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;d\cdot&space;e&space;=&space;1&space;\pmod{\phi(n)}" title="\bg_white \inline d\cdot e = 1 \pmod{\phi(n)}" />
@@ -54,6 +54,6 @@ Typically, `p` and `q` (and thus `n`) are quite large (hundreds of digits long) 
 A set of RSA keys can then be generated as follows:
 1. Generate two primes `p` and `q`, and let `n = pq`
 2. Pick a value for `e` less than `n`
-3. Compute <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;d=e^{-1}&space;\pmod{\phi(n)}" title="\bg_white \inline d=e^{-1} \pmod{\phi(n)}" />
+3. Compute <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;d=e^{-1}&space;\pmod{\phi(n)}" title="\bg_white \inline d=e^{-1} \pmod{\phi(n)}" />, i.e., `d` is the multiplicative inverse of `e` (`mod n`).
 
 The encryption key, `e`, and the modulo `n` can then be released publicly.
