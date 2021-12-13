@@ -81,6 +81,34 @@ Fermat's method scans values for `a` and corresponding values for `b`, until an 
 * <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;n=a^2-b^2=(a&plus;b)\cdot(a-b)" title="\bg_white \inline n=a^2-b^2=(a+b)\cdot(a-b)" />
 
 ## Pollard's rho algorithm
+### Description
+```
+function Pollard-rho(integer n)
+    a = 2
+    d = 1
+
+    do
+        x = a
+        y = a
+
+        do
+            x = g(x)
+            y = g(g(y))
+            d = gcd(abs(x - y), n)
+        while d = 1
+
+        a = a + 1
+    while d = 1 or d = n
+
+    return d
+```
+where `g(x)` is some polynomial function `mod n`, e.g., <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;g(x)=x^2&plus;1\pmod{n}" title="\bg_white \inline g(x)=x^2+1\pmod{n}" />.
+
+### Reasoning
+Because `g(x)` is modulo `n`, the sequence `a, g(a), g(g(a)), ...` will cycle at some point; thus, the sequence of `x`s and `y`s cycle, only the `y`s cycle twice as fast.\
+If `n` is composite, eventually `x` and `y` will form a pair which differ by some factor of `n`, i.e., <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;\gcd(|x-y|,n)\ne1" title="\bg_white \inline \gcd(|x-y|,n)\ne1" />, which yields a factor of `n`.\
+(it may be the case that `x` and `y` vary by a multiple of `n`, i.e., `gcd(0, n) = n`, which yields the trivial factor `n`, so a different `a` must be used to find a non-trivial factor)
+
 ## Pollard's p - 1 algorithm
 
 # RSA
