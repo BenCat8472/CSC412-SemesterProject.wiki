@@ -105,8 +105,8 @@ Typically, `p` and `q` (and thus `n`) are quite large (hundreds of digits long) 
 
 ## Key generation
 A set of RSA keys can then be generated as follows:
-1. Generate two primes `p` and `q`, and let `n = pq`
-2. Pick a value for `e` less than `n`
-3. Compute <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;d=e^{-1}&space;\pmod{\phi(n)}" title="\bg_white \inline d=e^{-1} \pmod{\phi(n)}" />, i.e., `d` is the multiplicative inverse of `e` (`mod n`).
+1. Generate two 'large' primes `p` and `q`, and let `n = pq`
+2. Pick a value for `e` such that <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;3<e<n,e\ne&space;p,&space;e\ne&space;q" title="\bg_white \inline 3<e<n,e\ne p, e\ne q" />
+3. Compute <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;d=e^{-1}&space;\pmod{\phi(n)}" title="\bg_white \inline d=e^{-1} \pmod{\phi(n)}" />, i.e., `d` is the multiplicative inverse of `e (mod n)` (`d` is guaranteed to exist since `gcd(e, n) = 1`)
 
 The encryption key, `e`, and the modulo `n` can then be released publicly.
