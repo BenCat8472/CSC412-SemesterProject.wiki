@@ -23,3 +23,9 @@ Part two includes the following modules:
 * [Differential Cryptanalysis for Three rounds](PartTwo#differential-cryptanalysis-for-three-rounds)
 * [Full 64-DES](PartTwo#full-64-des)
 
+## [Part Three](PartThree)
+Part three includes the following modules:
+* [Primality Testing](PartThree#primality-testing)
+* [Random Prime Generation](PartThree#random-prime-generation)
+* [Factoring](PartThree#factoring)
+* [RSA](PartThree#rsa)
