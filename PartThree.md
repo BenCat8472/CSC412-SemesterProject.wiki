@@ -57,9 +57,28 @@ While this method is relatively inefficient, it avoids many pitfalls other algor
 
 # Factoring
 ## Fermat’s method
+### Description
 Fermat's factorization method may be described as follows:
 ```
+function Fermat-method(integer n)
+    a = ceiling(sqrt(n))
+    b = a * a - n
+
+    while b is not a perfect square
+        a = a + 1
+        b = a * a - n
+
+    return a - sqrt(b)
 ```
+where `n` is an odd composite and not a perfect square (testing whether `n` is even or a perfect square can be added to the beginning of the algorithm if needed).
+
+The main limitation to Fermat's method is its time complexity which is no better than trial division for prime `n`.
+
+### Reasoning
+Given an odd composite number `n` it is guaranteed to be representable as a difference of squares:
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;n=x\cdot&space;y=(\frac{x&plus;y}{2})^2-(\frac{x-y}{2})^2=a^2-b^2" title="\bg_white \inline n=x\cdot y=(\frac{x+y}{2})^2-(\frac{x-y}{2})^2=a^2-b^2" />
+Fermat's method scans values for `a` and corresponding values for `b`, until an integer value for `b` is found, which gives the factorization:
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;n=a^2-b^2=(a&plus;b)\cdot(a-b)" title="\bg_white \inline n=a^2-b^2=(a+b)\cdot(a-b)" />
 
 ## Pollard's rho algorithm
 ## Pollard's p - 1 algorithm
