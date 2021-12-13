@@ -130,6 +130,73 @@ function Pollard-p-1(integer n)
 From Fermat's Theorem we know, <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;a^{k\cdot(f-1)}=1\pmod{f},k\in\mathbb{N}" title="\bg_white \inline a^{k\cdot(f-1)}=1\pmod{f},k\in\mathbb{N}" />, where `a` and `f` are relatively prime. It follows then that <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;b-1=a^{k\cdot(f-1)}-1" title="\bg_white \inline b-1=a^{k\cdot(f-1)}-1" /> is divisible by `f`, so `gcd(b - 1, n)` yields a factor of `n`.\
 The trick is to find a large exponent for `a` such that it contains a factor of one less a factor of `n`, i.e., it can be expressed as <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;k\cdot(f-1),k\in\mathbb{N}" title="\bg_white \inline k\cdot(f-1),k\in\mathbb{N}" /> where `f` is a factor of `n`. We do this by using a factorial as the exponent of `a` so that it has many unique factors.
 
+## Shank's Square Forms
+### Description
+Shank's Square Forms Factorization is an improvement on Fermat's method which more judiciously finds pairs `(x, y)` such that <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;x^2=y^2\pmod{n}" title="\bg_white \inline x^2=y^2\pmod{n}" />, in order to check for factors.
+```
+function Shanks-square-forms(integer n)
+    if n is a perfect square
+        return sqrt(n)
+
+    candidate = 1
+    k = 1
+    do
+        P0 = sqrt(k * n)
+        Q0 = 1
+        Q1 = k * n - P0^2
+
+        Pi = P0;
+        Pl = P0;
+        Ql = Q0;
+        Qi = Q1;
+
+        int i = 2
+        while true
+            bi = (P0 + Pl) / Qi
+            Pi = bi * Qi - Pl
+            Qn = Ql + bi * (Pl - Pi)
+
+            if i is even and Qn is a perfect square
+                break
+
+            Ql = Qi
+            Qi = Qn
+            Pl = Pi
+            i = i + 1
+
+        r = sqrt(Qn)
+        b0 = (P0 - Pi) / r
+        P0 = b0 * r + Pi
+        Q0 = r
+        Q1 = k * n - P0^2 / Q0
+
+        Pi = P0
+        Pl = P0
+        Ql = Q0
+        Qi = Q1
+
+        while true
+            bi = (P0 + Pl) / Qi
+            Pi = bi * Qi - Pl
+            Qn = Ql + bi * (Pl - Pi)
+
+            if |Pi| = |Pl|
+                break
+
+            Ql = Qi
+            Qi = Qn
+            Pl = Pi
+
+        k = k + 1
+        candidate = gcd(Pi, n)
+    while not 1 < candidate < n
+
+    return candidate
+```
+
+### Reasoning
+The algorithm searches for successive pairs `(x, y)` such that <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;x^2=y^2\pmod{n}" title="\bg_white \inline x^2=y^2\pmod{n}" />. If <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;1<\gcd(x-y,n)<n" title="\bg_white \inline 1<\gcd(x-y,n)<n" />, then a non trivial factor of `n` has been found.
+
 # RSA
 The Rivest–Shamir–Adleman algorithm (RSA) is a [public key cryptosystem](https://en.wikipedia.org/wiki/Public-key_cryptography) which relies on the difficulty of calculating the discrete modular logarithm. RSA using a public key system is a departure from prior cryptosystems (like DES or AES) in that it uses an asymmetric key scheme, i.e., the encryption and decryption keys are not the same which allows the public (encryption) key to be safely released without compromising the system.
 
