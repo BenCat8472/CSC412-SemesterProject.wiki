@@ -1,0 +1,59 @@
+# Primality Testing
+
+# Random Prime Generation
+
+# Factoring
+
+# RSA
+The Rivest–Shamir–Adleman algorithm (RSA) is a [public key cryptosystem](https://en.wikipedia.org/wiki/Public-key_cryptography) which relies on the difficulty of calculating the discrete modular logarithm. RSA using a public key system is a departure from prior cryptosystems (like DES or AES) in that it uses an asymmetric key scheme, i.e., the encryption and decryption keys are not the same which allows the public (encryption) key to be safely released without compromising the system.
+
+## Overview
+At base, Rivest–Shamir–Adleman (RSA) is a relatively simply algorithm which relies on some modular arithmetic theorems for correctness.\
+Encryption and decryption are as follows:
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;Encrypt(m,e,n)=m^e\pmod{n}=c" title="\bg_white \inline Encrypt(m,e,n)=m^e\pmod{n}=c" />
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;Decrypt(c,d,n)=c^d\pmod{n}=m" title="\bg_white \inline Decrypt(c,d,n)=c^d\pmod{n}=m" />
+where:
+* `m` is the plaintext,
+* `e` is the encryption key,
+* `c` is the ciphertext,
+* `d` is the decryption key, and
+* `n` is a special modulus
+(`e` and `n` are public information; `d` is secret)
+
+## Background
+In order for RSA to work, the following relation must hold:
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;(m^e)^d=m\pmod{n}" title="\bg_white \inline (m^e)^d=m\pmod{n}" />
+so arbitrary values for the keys and `n` will not work.
+
+RSA relies on Euler's Theorem to find values for the keys `e` and `d`. Euler's Theorem states that:
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;a^{\phi(n)}&space;=&space;1&space;\pmod{n}" title="\bg_white \inline a^{\phi(n)} = 1 \pmod{n}" />
+where `a` and `n` are relatively prime and `ϕ` is Euler's totient function.
+The totient function, `ϕ(n)`, gives the number of integers up `n` that are relatively prime to `n`.\
+The fundamental requirement of RSA can then be stated as follows:
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;d\cdot&space;e&space;=&space;1&space;\pmod{\phi(n)}" title="\bg_white \inline d\cdot e = 1 \pmod{\phi(n)}" />
+When this relation holds, encryption and decryption can be done since:
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;(a^{d})^e=a^{de}=a^{1&plus;k\cdot\phi(n)}=a\cdot(a^{\phi(n)})^k=a\cdot&space;1^k=a\pmod{\phi(n)},k\in\mathbb{N}" title="\bg_white \inline (a^{d})^e=a^{de}=a^{1+k\cdot\phi(n)}=a\cdot(a^{\phi(n)})^k=a\cdot 1^k=a\pmod{\phi(n)},k\in\mathbb{N}" />
+via Euler's Theorem.
+
+## Security
+### The Discrete Logarithm Problem
+There are no known algorithms for _efficiently_ computing `m` in the equation:
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;c=m^e\pmod{n}" title="\bg_white \inline c=m^e\pmod{n}" />
+where `c`, `e`, and `n` are known.\
+This is known as the discrete logarithm problem and prevents a brute force calculate of the plaintext, `m`, from the ciphertext, `c`.
+
+### Euler's Totient Function and Factoring `n`
+The keys are secure due to the properties of `ϕ(n)`, which prevent `d` from being calculated from `e`.\
+Let `n = pq` where `p` and `q` are the only prime factors of `n`, then it can be shown that `ϕ(n) = (p-1)(q-1)`.\
+So, it is trivial to calculate `ϕ(n)` if `p` and `q` are known, but if `p` and `q` are unknown, then `n` must first be factored (or otherwise an equivalently difficult process must be used to find `ϕ(n)`, e.g., brute force would require calculating `gcd(x, n)` for `1 < x < n`).\
+`ϕ(n)` must be known in order to calculate `d` from `e` or vice versa as they are each other's multiplicative inverse `mod ϕ(n)` and have no other significant relationship.
+
+Typically, `p` and `q` (and thus `n`) are quite large (hundreds of digits long) and so factoring `n` efficiently is not feasible.
+
+## Key generation
+A set of RSA keys can then be generated as follows:
+1. Generate two primes `p` and `q`, and let `n = pq`
+2. Pick a value for `e` less than `n`
+3. Compute <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;d=e^{-1}&space;\pmod{\phi(n)}" title="\bg_white \inline d=e^{-1} \pmod{\phi(n)}" />
+
+The encryption key, `e`, and the modulo `n` can then be released publicly.
