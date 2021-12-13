@@ -29,3 +29,9 @@ Part three includes the following modules:
 * [Random Prime Generation](PartThree#random-prime-generation)
 * [Factoring](PartThree#factoring)
 * [RSA](PartThree#rsa)
+
+## [Additional Functions](Math-Library)
+The additional math library has some utility functions including:
+* [gcd](Math-Library#gcd)
+* [extended gcd](Math-Library#extended-gcd)
+* [primitive root test](Math-Library#primitive-root-test)
