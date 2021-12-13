@@ -7,6 +7,8 @@ function Miller-Rabin(integer n)
     if n <= 1 or n is even
         return false
 
+    let r and d be integers such that n = 2^r * d + 1 and d is odd
+
     for each prime a such that a <= min(n - 2, floor(2 * log(n)^2))
         x = a^d mod n
 
@@ -21,6 +23,20 @@ function Miller-Rabin(integer n)
 
     return true
 ```
+
+## Reasoning
+If `n` is prime, then it follows that `1` has two roots `(mod n)`, namely `1` and `-1`.\
+Since <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;n-1=2^r\cdot&space;d" title="\bg_white \inline n-1=2^r\cdot d" /> it follows from Euler's Theorem that, <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;a^{n-1}=a^{2^r\cdot d}\equiv1\pmod{n}" title="\bg_white \inline a^{n-1}=a^{2^r\cdot d}\equiv1\pmod{n}" />.\
+Therefore, we may take the successive square roots of `1` by decrementing `r`.\
+It follows then, that if `n` is prime each element of the sequence,
+* <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;a^{2^r\cdot&space;d},a^{2^{r-1}\cdot&space;d},...,a^d" title="\bg_white \inline a^{2^r\cdot d},a^{2^{r-1}\cdot d},...,a^d" />
+must be a root of `1`.
+
+The algorithm starts with <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;a^d" title="\bg_white \inline a^d" /> and works upwards by successive squaring, searching for a non-root element which becomes a root, i.e., a value which is not a square root of `1 (mod n)` but which squares to `1 (mod n)`. If such a values is found, `n` cannot be prime.
+
+This does not prove `n` is prime. Multiple values for the base `a` may be tried randomly for a probabilistic approach, however, the deterministic variant assumes the generalized Riemann hypothesis which limit the possible generating elements to those less than <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;2\cdot(\ln&space;n)^2" title="\bg_white \inline 2\cdot(\ln n)^2" />.
+
+In practice, most composites are found very quickly (`a = 2` is sufficient for most numbers), so the exhaustive algorithm is only run when `n` is prime.
 
 # Random Prime Generation
 
