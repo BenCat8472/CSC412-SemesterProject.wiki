@@ -27,6 +27,7 @@ The executable will be named `main` and can be run with no arguments, e.g.:
 ...
 > ./main
 ```
+(See the [unittests workflow](/BenCat8472/CSC412-SemesterProject/tree/main/.github/workflows/unittests.yml) for an example installation on Ubuntu)
 
 # Compiling on Windows
 Note: Development was done in Linux; NTL is also optimized for Linux (which can significantly affect performace, specifically for RSA). Both the project and NTL are easier to install with `make`. If you have access to a Linux environment, building in Linux would be easier and produce a more efficient executable.
