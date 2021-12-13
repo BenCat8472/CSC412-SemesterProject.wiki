@@ -46,7 +46,7 @@ function random_prime(integer b)
     b0 = 2^b
 
     do
-        p = b0 - 1 + rand() % b0
+        p = b0 - 1 + (rand() mod b0)
     while p is not prime
 
     return p
@@ -56,6 +56,13 @@ where `rand()` generates a random bitstring which may be at least `b + 1` digits
 While this method is relatively inefficient, it avoids many pitfalls other algorithms might encounter in terms of predictability. Assuming that `rand()` is suitable secure, there is no information which my hint at the value of `p` from `b` other than the basic assertion that <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;2^b-1\le&space;p\le2^{b&plus;1}-1" title="\bg_white \inline 2^b-1\le p\le2^{b+1}-1" />, e.g., `p` is not necessarily the first, nor last, nor median, etc. prime within the range, nor is the algorithm biased towards primes which occur after large gaps (as a seeded linear scan would be).
 
 # Factoring
+## Fermat’s method
+Fermat's factorization method may be described as follows:
+```
+```
+
+## Pollard's rho algorithm
+## Pollard's p - 1 algorithm
 
 # RSA
 The Rivest–Shamir–Adleman algorithm (RSA) is a [public key cryptosystem](https://en.wikipedia.org/wiki/Public-key_cryptography) which relies on the difficulty of calculating the discrete modular logarithm. RSA using a public key system is a departure from prior cryptosystems (like DES or AES) in that it uses an asymmetric key scheme, i.e., the encryption and decryption keys are not the same which allows the public (encryption) key to be safely released without compromising the system.
