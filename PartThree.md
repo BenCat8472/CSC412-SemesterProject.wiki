@@ -110,6 +110,25 @@ If `n` is composite, eventually `x` and `y` will form a pair which differ by som
 (it may be the case that `x` and `y` vary by a multiple of `n`, i.e., `gcd(0, n) = n`, which yields the trivial factor `n`, so a different `a` must be used to find a non-trivial factor)
 
 ## Pollard's p - 1 algorithm
+### Description
+```
+function Pollard-p-1(integer n)
+    a = 2
+    d = 1
+    B = 0
+
+    do
+        B = B + 1
+        b = a^(B!) mod n
+        d = gcd(b - 1, n)
+    while not 1 < d < n
+
+    return d
+```
+
+### Reasoning
+From Fermat's Theorem we know, <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;a^{k\cdot(f-1)}=1\pmod{f},k\in\mathbb{N}" title="\bg_white \inline a^{k\cdot(f-1)}=1\pmod{f},k\in\mathbb{N}" />, where `a` and `f` are relatively prime. It follows then that <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;b-1=a^{k\cdot(f-1)}-1" title="\bg_white \inline b-1=a^{k\cdot(f-1)}-1" /> is divisible by `f`, so `gcd(b - 1, n)` yields a factor of `n`.\
+The trick is to find a large exponent for `a` such that it contains a factor of one less a factor of `n`, i.e., it can be expressed as <img src="https://latex.codecogs.com/gif.image?\dpi{110}&space;\bg_white&space;\inline&space;k\cdot(f-1),k\in\mathbb{N}" title="\bg_white \inline k\cdot(f-1),k\in\mathbb{N}" /> where `f` is a factor of `n`. We do this by using a factorial as the exponent of `a` so that it has many unique factors.
 
 # RSA
 The Rivest–Shamir–Adleman algorithm (RSA) is a [public key cryptosystem](https://en.wikipedia.org/wiki/Public-key_cryptography) which relies on the difficulty of calculating the discrete modular logarithm. RSA using a public key system is a departure from prior cryptosystems (like DES or AES) in that it uses an asymmetric key scheme, i.e., the encryption and decryption keys are not the same which allows the public (encryption) key to be safely released without compromising the system.
